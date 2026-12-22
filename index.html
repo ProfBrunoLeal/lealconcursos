@@ -1,4 +1,443 @@
-<!-- PROVAS ANTERIORES MILITARES -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leal Concursos – Preparatório Pré-Militar (ESA, EEAr e Fuzileiros Navais)</title>
+<meta name="description" content="Leal Concursos: preparatório presencial Pré-Militar para ESA, EEAr, Fuzileiros Navais e PM em Duque de Caxias, e Curso Online de Matemática Básica com o Prof. Bruno Leal.">
+<meta name="theme-color" content="#0b1f4f">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#141824;--muted:#525b70;--line:#dce1ec;--accent:#163f9e;--hero1:#071330;--hero2:#143175;--zap:#12a150;--bf:#d97706;--mil:#b45309;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1018;--card:#151b26;--text:#eef1f7;--muted:#9aa3b6;--line:#252d3e;--accent:#6ea0ff;--hero1:#060d20;--hero2:#122a66;--zap:#2fbf71;--bf:#f59e0b;--mil:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1018;--card:#151b26;--text:#eef1f7;--muted:#9aa3b6;--line:#252d3e;--accent:#6ea0ff;--hero1:#060d20;--hero2:#122a66;--zap:#2fbf71;--bf:#f59e0b;--mil:#fbbf24;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:38px 0 46px;border-bottom:3px solid #f59e0b}
+.logo{width:118px;height:118px;margin-bottom:14px;overflow:hidden;border-radius:14px;background:#101728;border:2px solid rgba(245,158,11,.45)}
+.logo img{display:block;width:100%;height:100%;transform:scale(1.24)}
+@media(max-width:760px){.logo{width:98px;height:98px;margin-bottom:12px}}
+.hero-badge{display:inline-block;background:rgba(245,158,11,.2);border:1px solid #f59e0b;color:#fde68a;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:999px;letter-spacing:.04em;margin-bottom:12px;text-transform:uppercase}
+h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.12;margin:0 0 14px;max-width:17em}
+.hero p{font-size:1.05rem;max-width:38em;opacity:.93;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;cursor:pointer;border:none;text-align:center}
+.btn.z{background:var(--zap);color:#fff}
+.btn.a{background:var(--accent);color:#fff}
+.btn.s{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.btn.sm{padding:8px 14px;font-size:.85rem}
+
+.hero-bf-banner{margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:8px 14px;border-radius:12px;font-size:.9rem;color:#fff;cursor:pointer;transition:background .2s}
+.hero-bf-banner:hover{background:rgba(255,255,255,.2)}
+
+/* NAVEGAÇÃO POR ABAS */
+.nav-tabs-wrap{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.nav-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 16px;max-width:1120px;margin:0 auto}
+.tab-btn{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:8px 15px;border-radius:999px;font-size:.88rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .2s ease}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.bf-tab{border-color:var(--bf);color:var(--bf)}
+.tab-btn.bf-tab.active{background:var(--bf);color:#fff;border-color:var(--bf)}
+.tab-btn.sec-tab{opacity:.82;font-weight:500}
+
+/* CONTROLE DE EXIBIÇÃO DAS SEÇÕES */
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+section{padding:34px 0}
+h2{font-size:1.55rem;margin:0 0 6px}
+.lead{color:var(--muted);max-width:42em;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card.featured{border:2px solid var(--accent);box-shadow:0 8px 22px rgba(22,63,158,.08)}
+.card h3{margin:0 0 6px;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.when{margin:10px 0 14px;font-weight:700;color:var(--accent);font-size:.95rem}
+.band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ico{font-size:1.5rem;margin-bottom:6px}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+
+/* DESTAQUE ROTA MILITAR */
+.mil-callout{background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;border:1px solid #334155;border-radius:18px;padding:24px;margin:20px 0 28px}
+.mil-callout h3{margin:0 0 6px;color:#fbbf24;font-size:1.25rem}
+.mil-callout p{margin:0 0 16px;color:#cbd5e1;font-size:.95rem}
+.mil-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.mil-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px}
+.mil-stat b{display:block;font-size:1rem;color:#fff;margin-bottom:4px}
+.mil-stat span{font-size:.86rem;color:#cbd5e1}
+
+footer{padding:26px 0;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line);margin-top:40px}
+
+.prof{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+@media(max-width:700px){.prof{grid-template-columns:1fr}}
+.prof img.main{width:100%;border-radius:18px;display:block;border:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
+.who b{font-size:1.15rem;display:block}.who span{color:var(--muted);font-size:.9rem}
+.prof p{color:var(--muted);margin:0 0 10px}
+.heroin{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
+.pic{display:flex;justify-content:center}
+.pic img{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:28px;border:4px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(max-width:760px){.heroin{grid-template-columns:1fr}.pic{order:-1}.pic img{max-width:200px;border-radius:50%}}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line);color:var(--accent)}
+
+/* ESTILOS DO DIÁRIO DE CLASSE E DR. BIZU */
+.diario-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+.diario-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.diario-date{font-size:.85rem;color:var(--muted);font-weight:600}
+.diario-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bizu-box{margin-top:12px;padding:12px 14px;background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;color:var(--text);font-size:.95rem}
+
+/* ESTILOS DA PÁGINA DO CURSO ONLINE */
+.bf-hero-box{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px;padding:28px 24px;margin-bottom:24px;box-shadow:0 12px 28px rgba(15,42,107,.18)}
+.bf-badge{display:inline-block;background:var(--bf);color:#fff;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:999px;letter-spacing:.03em;margin-bottom:12px}
+.bf-hero-box h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.2;margin:0 0 12px;color:#fff}
+.bf-hero-box p{opacity:.94;margin:0 0 18px;max-width:44em;font-size:1rem}
+.bf-price-card{background:var(--card);border:2px solid var(--zap);border-radius:18px;padding:24px;margin:24px 0;text-align:center}
+.bf-old-price{color:var(--muted);text-decoration:line-through;font-size:1rem}
+.bf-new-price{font-size:2.3rem;font-weight:800;color:var(--zap);line-height:1.1;margin:4px 0}
+.bf-pay-note{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.bf-warn{background:var(--bg);border-left:4px solid var(--bf);border-radius:10px;padding:16px;margin:20px 0;font-size:.95rem}
+.ementa-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:14px}
+.ementa-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
+.ementa-num{background:var(--accent);color:#fff;font-weight:700;font-size:.78rem;padding:2px 8px;border-radius:999px;flex-shrink:0;margin-top:2px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-weight:700;color:var(--accent);font-size:1.1rem;flex-shrink:0}
+details[open] summary::after{content:"－"}
+.det{padding:0 16px 16px;color:var(--muted);font-size:.95rem}
+
+/* ESTILO DO CARD DO JOGO */
+.leal-game-card{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border:2px solid #22c55e;border-radius:16px;padding:22px 20px;margin:24px auto;max-width:940px;box-shadow:0 10px 25px rgba(0,0,0,.22);color:#f8fafc;display:flex;flex-direction:column;gap:14px;text-align:left}
+.leal-game-badge{display:inline-block;background:rgba(34,197,94,.18);color:#4ade80;font-size:.76rem;font-weight:800;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.6px;width:fit-content}
+.leal-game-card h3{margin:0;font-size:1.3rem;font-weight:800;color:#fff;line-height:1.25}
+.leal-game-card p{margin:0;font-size:.95rem;color:#cbd5e1;line-height:1.5}
+.leal-game-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#22c55e;color:#052e16 !important;text-decoration:none !important;font-weight:800;font-size:.98rem;padding:13px 22px;border-radius:12px;text-transform:uppercase;letter-spacing:.4px;box-shadow:0 4px 0 #16a34a;transition:transform .12s ease,background .15s ease;text-align:center}
+.leal-game-btn:hover{background:#4ade80}
+.leal-game-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #16a34a}
+@media (min-width:650px){.leal-game-card{flex-direction:row;align-items:center;justify-content:space-between;padding:24px 28px}.leal-game-info{max-width:68%}.leal-game-btn{flex-shrink:0}}
+
+/* SECUNDÁRIO: OUTRAS TURMAS E MATEMÁGICA */
+.tm-mini-box{background:linear-gradient(135deg,#54258f,#783eb8);color:#fff;border-radius:18px;padding:24px;margin-top:26px}
+.tm-mini-box h3{margin:0 0 6px;color:#fff;font-size:1.3rem}
+.tm-mini-box p{margin:0 0 14px;color:rgba(255,255,255,.92);max-width:44em}
+.tm-mini-box .btn{background:#ffe59a;color:#38215d}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><img src="logo-leal-concursos.webp" alt="Leal Concursos" width="360" height="360" fetchpriority="high"></div>
+    <div class="heroin">
+      <div class="txt">
+        <span class="hero-badge">🎖️ Foco Total: Carreiras Militares e Policiais</span>
+        <h1>Sua farda começa com base sólida e estratégia de prova.</h1>
+        <p>Preparatório presencial <strong>Pré-Militar Noturno</strong> em Vila São Luís, Duque de Caxias, com todas as matérias do edital e a didática direta do Prof. Bruno Leal (29 anos de experiência).</p>
+        <div class="chips"><span>ESA</span><span>EEAr</span><span>Fuzileiros Navais</span><span>PM</span><span>Matemática & Português</span></div>
+        <div class="btns">
+          <a class="btn z" href="https://wa.me/5521973803201?text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20turma%20Pr%C3%A9-Militar%20do%20Leal%20Concursos." target="_blank" rel="noopener">Garantir vaga no Pré-Militar</a>
+          <a class="btn s" href="login.html">🎯 Entrar / Criar conta · Simulados</a>
+        </div>
+        <div class="hero-bf-banner" onclick="switchToTab('tab-curso-online')">
+          <span>🔥 <strong>Promoção estendida até o fim do ano:</strong> Curso Online de Matemática Básica (21 módulos + WhatsApp) por <strong>R$ 100</strong> →</span>
+        </div>
+      </div>
+      <div class="pic"><img alt="Prof. Bruno Leal, professor do Leal Concursos" src="foto-topo.jpg"></div>
+    </div>
+  </div>
+</header>
+
+<!-- BARRA DE ABAS (PRIORIDADE PRÉ-MILITAR) -->
+<div class="nav-tabs-wrap" id="barra-abas">
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-militar" onclick="openTab(event, 'tab-militar')">🎖️ Pré-Militar & Editais</button>
+    <button class="tab-btn bf-tab" data-tab="tab-curso-online" onclick="openTab(event, 'tab-curso-online')">🔥 Curso Online (R$ 100)</button>
+    <button class="tab-btn" data-tab="tab-diario" onclick="openTab(event, 'tab-diario')">📌 Diário de Classe</button>
+    <button class="tab-btn" data-tab="tab-bizu" onclick="openTab(event, 'tab-bizu')">💡 Bizus</button>
+    <button class="tab-btn" data-tab="tab-materiais" onclick="openTab(event, 'tab-materiais')">📄 Materiais</button>
+    <button class="tab-btn" data-tab="tab-professor" onclick="openTab(event, 'tab-professor')">🎓 O Professor</button>
+    <button class="tab-btn sec-tab" data-tab="tab-outros" onclick="openTab(event, 'tab-outros')">➕ Outras Turmas</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ABA 1 (PRINCIPAL): PRÉ-MILITAR -->
+  <div id="tab-militar" class="tab-content active">
+    <section>
+      <h2>Turma Pré-Militar Noturno</h2>
+      <p class="lead">Preparação completa e direta ao ponto para quem quer sair do zero ou destravar as matérias decisivas e conquistar a aprovação ainda em 2027.</p>
+
+      <div class="card featured">
+        <span class="tag">TURMA PRINCIPAL · PRESENCIAL</span>
+        <h3>🎖️ Pré-Militar · ESA, EEAr, Fuzileiros Navais e PM</h3>
+        <p>Todas as matérias exigidas nos editais militares (Matemática, Português, Redação, História, Geografia, Inglês e Física conforme o concurso), com resolução intensiva de provas anteriores e acompanhamento próximo em sala.</p>
+        <div class="when">Seg, qua e qui · 19h às 21h · Educandário Santo Antônio (Vila São Luís, Duque de Caxias)</div>
+        <div class="btns">
+          <a class="btn z" href="https://wa.me/5521973803201?text=Ol%C3%A1!%20Quero%20saber%20valores%20e%20vagas%20para%20a%20turma%20Pr%C3%A9-Militar%20noturno." target="_blank" rel="noopener">Consultar vagas e valores no WhatsApp</a>
+          <a class="btn a" href="login.html">Fazer Simulado Online</a>
+        </div>
+      </div>
+
+      <!-- ROTA DA APROVAÇÃO POR CONCURSO -->
+      <div class="mil-callout">
+        <h3>Rota da Aprovação: qual é o seu alvo?</h3>
+        <p>Cada banca tem seu próprio perfil de cobrança. Em sala, você aprende a enxergar o que realmente cai e ganha velocidade nas questões.</p>
+        <div class="mil-stats">
+          <div class="mil-stat">
+            <b>⚓ Fuzileiros Navais (CFN)</b>
+            <span>Foco pesado em Matemática Básica, Aritmética, Frações, MMC/MDC e Interpretação em Português.</span>
+          </div>
+          <div class="mil-stat">
+            <b>🪖 ESA (Exército)</b>
+            <span>Exige base forte de Álgebra, Funções, Geometria, Português, História, Geografia e Redação.</span>
+          </div>
+          <div class="mil-stat">
+            <b>✈️ EEAr (Aeronáutica)</b>
+            <span>Ritmo acelerado de prova: cálculo rápido, Trigonometria, Física, Inglês e Português técnico.</span>
+          </div>
+          <div class="mil-stat">
+            <b>🛡️ Carreiras Policiais (PM)</b>
+            <span>Questões contextualizadas de Regra de Três, Porcentagem, Juros Simples e Raciocínio Lógico.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOGO INTERATIVO DE TREINO -->
+      <div class="leal-game-card">
+        <div class="leal-game-info">
+          <span class="leal-game-badge">🎮 Treino Militar Interativo • Gratuito</span>
+          <h3 style="margin-top:8px;margin-bottom:6px">Desafio: Método de Redução à Unidade</h3>
+          <p>Aprenda a resolver questões de concurso sem decoreba de "cruzar setas". Suba de patente militar e desbloqueie os <strong>Bizus do Dr. Bizu</strong>!</p>
+        </div>
+        <a href="reducao-unidade.html" class="leal-game-btn">Jogar Agora 🚀</a>
+      </div>
+
+      <!-- POR QUE ESTUDAR NO LEAL CONCURSOS -->
+      <h2 style="margin-top:32px">Por que o método funciona para quem trabalha ou está sem base?</h2>
+      <p class="lead">Sem enrolação acadêmica: foco na matemática e no português que colocam seu nome na lista de aprovados.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🧠</div><h3>Didática Anti-Decoreba</h3><p>Você entende o porquê da conta (como Soma e Produto e Redução à Unidade) em vez de decorar fórmulas frágeis.</p></div>
+        <div class="card"><div class="ico">⚔️</div><h3>Provas Reais Todo Dia</h3><p>Treino constante com questões oficiais de Fuzileiros Navais, ESA, EEAr e bancas de PM.</p></div>
+        <div class="card"><div class="ico">⏱️</div><h3>Simulados com Correção</h3><p>Acesse a área de simulados para testar seu tempo e ver a resolução comentada pelo professor.</p></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <h2>Onde estamos</h2>
+      <div class="loc">📍 Educandário Santo Antônio · Vila São Luís, Duque de Caxias – RJ</div>
+    </section>
+
+    <!-- FAQ FOCADO NO PRÉ-MILITAR -->
+    <section style="padding-top:0">
+      <h2>Dúvidas Frequentes (Pré-Militar)</h2>
+      <details>
+        <summary>Estou há muito tempo sem estudar ou sou ruim em Matemática. Consigo acompanhar?</summary>
+        <div class="det">Sim. Toda matéria é construída a partir do zero, sem pular etapas no quadro. Além disso, quem quiser acelerar ainda mais a base pode complementar com o Curso Online de Matemática Básica.</div>
+      </details>
+      <details>
+        <summary>O curso cobre todas as matérias do edital?</summary>
+        <div class="det">Sim. As turmas cobrem todas as disciplinas exigidas nas provas (Matemática, Português, Redação, História, Geografia, Inglês e Física, conforme o edital do concurso escolhido).</div>
+      </details>
+      <details>
+        <summary>Posso assistir a uma aula experimental?</summary>
+        <div class="det">Com certeza. Basta chamar no WhatsApp e agendar sua visita em uma aula noturna (seg, qua ou qui, das 19h às 21h) no Educandário Santo Antônio.</div>
+      </details>
+      <details>
+        <summary>Vocês aplicam simulados no estilo das provas reais?</summary>
+        <div class="det">Sim. Além dos simulados presenciais, você tem acesso ao nosso sistema de simulados online com resolução comentada.</div>
+      </details>
+    </section>
+  </div>
+
+  <!-- ABA 2: CURSO ONLINE DE MATEMÁTICA BÁSICA -->
+  <div id="tab-curso-online" class="tab-content">
+    <section>
+      <div class="bf-hero-box">
+        <span class="bf-badge">🔥 PROMOÇÃO ESTENDIDA ATÉ O FIM DO ANO · LOTE FUNDADOR</span>
+        <h2>Destrave a Matemática Básica para Concursos Militares de uma vez por todas.</h2>
+        <p>Do zero absoluto até Funções, Análise Combinatória e Geometria. Aulas gravadas passo a passo sem decoreba, PDF completo com teoria e questões em todas as aulas e <strong>suporte tira-dúvidas direto comigo no WhatsApp</strong>.</p>
+        <div class="btns">
+          <a class="btn z" href="https://wa.me/5521973803201?text=Ol%C3%A1%2C%20Prof.%20Bruno!%20Quero%20garantir%20minha%20vaga%20no%20Curso%20Online%20de%20Matem%C3%A1tica%20B%C3%A1sica%20por%20R%24%20100%20no%20Pix." target="_blank" rel="noopener">⚡ Comprar no Pix (R$ 100 · WhatsApp)</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card"><div class="ico">🎯</div><h3>Didática Anti-Decoreba</h3><p>Nada de pular etapas no quadro. Você aprende o raciocínio lógico desde as 4 operações até questões de prova.</p></div>
+        <div class="card"><div class="ico">📄</div><h3>PDF em Todas as Aulas</h3><p>Cada aula acompanha material em PDF com teoria direta ao ponto e todas as questões abordadas nas videoaulas.</p></div>
+        <div class="card"><div class="ico">💬</div><h3>WhatsApp Direto com o Prof.</h3><p>Travou em algum exercício? Você manda sua dúvida direto no meu WhatsApp — sem robô ou monitor.</p></div>
+      </div>
+
+      <div class="bf-warn">
+        <strong>⚠️ Por que este curso custa apenas R$ 100? (Transparência Total)</strong><br>
+        Hoje, <strong>mais de 80% de todo o curso já está gravado e liberado</strong> na área do aluno (cobrindo das operações básicas até o bloco de Funções). Os módulos finais (Combinatória, Probabilidade e Geometria) estão em reta final de gravação e serão publicados semanalmente na plataforma <strong>sem nenhum custo adicional</strong>.
+      </div>
+
+      <div style="margin-top:28px">
+        <h2>Ementa Completa do Curso (21 Módulos)</h2>
+        <div class="ementa-list">
+          <div class="ementa-item"><span class="ementa-num">01</span><span><strong>As Quatro Operações Fundamentais:</strong> Expressões Numéricas e Problemas Clássicos</span></div>
+          <div class="ementa-item"><span class="ementa-num">02</span><span><strong>Divisibilidade e Fatoração:</strong> Números Primos, Múltiplos, Divisores, MMC e MDC</span></div>
+          <div class="ementa-item"><span class="ementa-num">03</span><span><strong>Números Inteiros:</strong> Operações e regras de sinais sem erro</span></div>
+          <div class="ementa-item"><span class="ementa-num">04</span><span><strong>Números Racionais:</strong> Frações, Decimais, Dízimas Periódicas e Problemas</span></div>
+          <div class="ementa-item"><span class="ementa-num">05</span><span><strong>Sistema Métrico Decimal:</strong> Conversões de unidades de medida</span></div>
+          <div class="ementa-item"><span class="ementa-num">06</span><span><strong>Proporcionalidade:</strong> Razões, Proporções e Regras de Três</span></div>
+          <div class="ementa-item"><span class="ementa-num">07</span><span><strong>Porcentagem e Juros:</strong> Cálculo rápido e questões de prova</span></div>
+          <div class="ementa-item"><span class="ementa-num">08</span><span><strong>Cálculo Algébrico:</strong> Polinômios, Produtos Notáveis e Fatoração</span></div>
+          <div class="ementa-item"><span class="ementa-num">09</span><span><strong>1º Grau:</strong> Equações e Sistemas do 1º Grau</span></div>
+          <div class="ementa-item"><span class="ementa-num">10</span><span><strong>Conjuntos Numéricos, Potências e Raízes</strong></span></div>
+          <div class="ementa-item"><span class="ementa-num">11</span><span><strong>Equações do 2º Grau:</strong> Completas, incompletas e Soma e Produto</span></div>
+          <div class="ementa-item"><span class="ementa-num">12</span><span><strong>Conjuntos e Funções:</strong> Conceitos, domínio e imagem</span></div>
+          <div class="ementa-item"><span class="ementa-num">13</span><span><strong>Função do 1º Grau:</strong> Estudo completo e gráficos</span></div>
+          <div class="ementa-item"><span class="ementa-num">14</span><span><strong>Função do 2º Grau:</strong> Parábola, vértice, máximos e mínimos</span></div>
+          <div class="ementa-item"><span class="ementa-num">15</span><span><strong>Progressões:</strong> PA e PG</span></div>
+          <div class="ementa-item"><span class="ementa-num">16</span><span><strong>Análise Combinatória:</strong> PFC, Arranjos, Permutações e Combinações</span></div>
+          <div class="ementa-item"><span class="ementa-num">17</span><span><strong>Probabilidade:</strong> Questões de bancas militares e civis</span></div>
+          <div class="ementa-item"><span class="ementa-num">18</span><span><strong>Semelhança de Triângulos</strong></span></div>
+          <div class="ementa-item"><span class="ementa-num">19</span><span><strong>Teorema de Pitágoras</strong></span></div>
+          <div class="ementa-item"><span class="ementa-num">20</span><span><strong>Triângulo Retângulo:</strong> Relações Métricas e Trigonométricas</span></div>
+          <div class="ementa-item"><span class="ementa-num">21</span><span><strong>Áreas e Volumes:</strong> Geometria Plana e Espacial</span></div>
+        </div>
+      </div>
+
+      <div class="bf-price-card">
+        <span class="tag" style="border-color:var(--zap);color:var(--zap)">PROMOÇÃO ESTENDIDA ATÉ O FIM DO ANO</span>
+        <h3 style="margin:6px 0 8px;font-size:1.3rem">Curso Completo de Matemática Básica para Concursos</h3>
+        <div class="bf-old-price">De R$ 297,00 por</div>
+        <div class="bf-new-price">R$ 100,00</div>
+        <div class="bf-pay-note">Pagamento único (sem mensalidade) · 21 módulos + PDFs + Suporte no WhatsApp</div>
+        <div class="btns" style="justify-content:center">
+          <a class="btn z" href="https://wa.me/5521973803201?text=Ol%C3%A1%2C%20Prof.%20Bruno!%20Quero%20pagar%20os%20R%24%20100%20no%20Pix%20e%20liberar%20meu%20acesso%20ao%20Curso%20de%20Matem%C3%A1tica%20B%C3%A1sica." target="_blank" rel="noopener">⚡ Pagar R$ 100 no Pix (WhatsApp)</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 3: DIÁRIO DE CLASSE (AULAS DO PRÉ-MILITAR EM EVIDÊNCIA) -->
+  <div id="tab-diario" class="tab-content">
+    <section>
+      <h2>Diário de Classe · Pré-Militar</h2>
+      <p class="lead">Acompanhe as últimas aulas ministradas na turma Pré-Militar, com vídeos de apoio e mini e-books em PDF.</p>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Turma Pré-militar</span><span class="diario-date">26/11/2026 · Prof. Bruno Leal</span></div>
+        <h3>Língua Portuguesa · Classificação do Sujeito</h3>
+        <p>Estudo completo de sintaxe: identificação do sujeito e seu núcleo, sujeito simples e composto, sujeito oculto e indeterminado e oração sem sujeito.</p>
+        <div class="diario-actions">
+          <a class="btn z sm" href="materiais/classificacao-do-sujeito.pdf" target="_blank" rel="noopener">📄 Abrir Mini E-book (PDF)</a>
+          <a class="btn a sm" href="https://youtube.com/live/co83KgAvVCY" target="_blank" rel="noopener">📺 Vídeo de Apoio (Live)</a>
+        </div>
+      </div>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Turma Pré-militar</span><span class="diario-date">25/11/2026 · Prof. Bruno Leal</span></div>
+        <h3>Equações do 2º Grau · Resolvendo por Soma e Produto</h3>
+        <p>Macete prático para resolver equações do 2º grau mentalmente sem perder tempo com a fórmula resolutiva.</p>
+        <div class="diario-actions">
+          <a class="btn a sm" href="https://youtube.com/live/grnQYjJ8Ldk?feature=share" target="_blank" rel="noopener">📺 Vídeo de Apoio (Live)</a>
+        </div>
+      </div>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Turma Pré-militar</span><span class="diario-date">23/11/2026 · Prof. Bruno Leal</span></div>
+        <h3>Probabilidade · Resolução de Questões</h3>
+        <p>Definição clássica de probabilidade, contagem de intervalos inclusivos, união de eventos com interseção e combinações sem reposição.</p>
+        <div class="diario-actions">
+          <a class="btn z sm" href="https://drive.google.com/file/d/1gqDTHgp5XmJkVnmusxfi0F21uaR7rdSU/preview" target="_blank" rel="noopener">📄 Abrir Mini E-book (PDF)</a>
+          <a class="btn a sm" href="https://youtu.be/RDRPFm_g5hQ" target="_blank" rel="noopener">📺 Vídeo de Apoio</a>
+        </div>
+      </div>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Turma Pré-militar</span><span class="diario-date">18/11/2026 · Prof. Bruno Leal</span></div>
+        <h3>Equações Exponenciais</h3>
+        <p>Propriedades de potenciação, redução à mesma base, fatoração em evidência e mudança de variável no estilo dos concursos militares.</p>
+        <div class="diario-actions">
+          <a class="btn z sm" href="materiais/mini-ebook-equacoes-exponenciais.pdf" target="_blank" rel="noopener">📄 Abrir Mini E-book (PDF)</a>
+          <a class="btn a sm" href="https://www.youtube.com/live/ZIfeCSPcmKg" target="_blank" rel="noopener">📺 Vídeo de Apoio (Live)</a>
+        </div>
+      </div>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Turma Pré-militar</span><span class="diario-date">16/11/2026 · Prof. Bruno Leal</span></div>
+        <h3>Live · Princípio Fundamental da Contagem</h3>
+        <p>Estudo do Princípio Fundamental da Contagem (PFC) com resolução comentada de questões de 2026 no estilo militar.</p>
+        <div class="diario-actions">
+          <a class="btn z sm" href="https://drive.google.com/file/d/1UPirDcXryX-7CYtCLCoxB0s363Q6f1mp/preview" target="_blank" rel="noopener">📄 Abrir Mini E-book (PDF)</a>
+          <a class="btn a sm" href="https://youtu.be/LN-3tmSEXPY" target="_blank" rel="noopener">📺 Vídeo de Apoio (PFC)</a>
+        </div>
+      </div>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Turma Pré-militar</span><span class="diario-date">12/11/2026 · Prof. Bruno Leal</span></div>
+        <h3>Raciocínio Lógico · Verdades e Mentiras</h3>
+        <p>Treino intensivo com resolução passo a passo direcionada para concursos militares.</p>
+        <div class="diario-actions">
+          <a class="btn z sm" href="https://docs.google.com/document/d/1KLQqH-F04Bu-bEl5SEGroBt6aWVESwqIM_Arqk7Nyiw/preview" target="_blank" rel="noopener">📄 Abrir E-book da Aula</a>
+          <a class="btn a sm" href="https://youtu.be/KitvDXB2iAs" target="_blank" rel="noopener">📺 Vídeo · Parte 1</a>
+          <a class="btn a sm" href="https://youtu.be/x1vgzf1pm3c" target="_blank" rel="noopener">📺 Vídeo · Parte 2</a>
+        </div>
+      </div>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Turma Pré-militar</span><span class="diario-date">11/11/2026 · Prof. Bruno Leal</span></div>
+        <h3>Proporcionalidade · Resolução de Questões PMSP</h3>
+        <p>Treino intensivo focado em Proporcionalidade com questões da banca da Polícia Militar de São Paulo.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 4: BIZUS DO DR. BIZU -->
+  <div id="tab-bizu" class="tab-content">
+    <section>
+      <h2>💡 Bizus do Dr. Bizu</h2>
+      <p class="lead">Atalhos diretos ao ponto para ganhar velocidade e não perder tempo na hora da prova.</p>
+
+      <div class="diario-card">
+        <div class="diario-header"><span class="tag">Aritmética · Cálculo Mental</span><span class="diario-date">Bizu #01</span></div>
+        <h3>Divisão rápida por 5 (sem armar a conta)</h3>
+        <p>Como <strong>5 = 10 ÷ 2</strong>, dividir qualquer número por 5 é o mesmo que <strong>dobrar o número e dividir por 10</strong>:</p>
+        <div class="bizu-box">
+          <strong>Tipo 1 — Dobro terminando em zero:</strong> 240 ÷ 5 → 480 → <strong>48</strong> | 125 ÷ 5 → 250 → <strong>25</strong><br>
+          <strong>Tipo 2 — Dobro sem zero:</strong> 73 ÷ 5 → 146 → <strong>14,6</strong> | 42 ÷ 5 → 84 → <strong>8,4</strong>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 8px">Matemática sem Palavras (Desafios Rápidos)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:start">
+        <article class="diario-card">
+          <div class="diario-header"><span class="tag">Desafio #01</span></div>
+          <h3>Raiz sem calculadora</h3>
+          <div style="width:100%;max-width:340px;aspect-ratio:9/16;margin:14px auto;overflow:hidden;border-radius:16px;background:#142e26">
+            <iframe src="https://www.youtube-nocookie.com/embed/LizF3klC7Ok" title="Desafio 01" style="width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <a class="btn a sm" href="https://youtube.com/shorts/LizF3klC7Ok" target="_blank" rel="noopener">Assistir no YouTube</a>
+        </article>
+        <article class="diario-card">
+          <div class="diario-header"><span class="tag">Desafio #02</span></div>
+          <h3>Matemática sem Palavras</h3>
+          <div style="width:100%;max-width:340px;aspect-ratio:9/16;margin:14px auto;overflow:hidden;border-radius:16px;background:#142e26">
+            <iframe src="https://www.youtube-nocookie.com/embed/KQGw0gxzJH0" title="Desafio 02" style="width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <a class="btn a sm" href="https://youtube.com/shorts/KQGw0gxzJH0" target="_blank" rel="noopener">Assistir no YouTube</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 5: MATERIAL GRATUITO -->
+  <div id="tab-materiais" class="tab-content">
+    <section>
+      <h2>Apostilas, Mini E-books e Provas (Download)</h2>
+      <p class="lead">Materiais diretos ao ponto para reforçar a base antes dos simulados.</p>
+
+      <!-- PROVAS ANTERIORES MILITARES -->
       <div class="mil-callout" style="margin-top:16px">
         <h3>🎖️ Provas Anteriores Militares (Download)</h3>
         <p>Separe um cronômetro e resolva as provas reais. Em caso de dúvida, traga a questão para a aula noturna ou mande no nosso grupo.</p>
@@ -34,3 +473,97 @@
           </div>
         </div>
       </div>
+
+      <div class="grid">
+        <div class="card"><div class="ico">📈</div><h3>Equações Exponenciais</h3><p>Mini e-book com propriedades, métodos práticos e exercícios gabaritados.</p><a class="btn z sm" style="margin-top:12px" href="materiais/mini-ebook-equacoes-exponenciais.pdf" target="_blank" rel="noopener">Abrir PDF</a></div>
+        <div class="card"><div class="ico">🔢</div><h3>Princípio Fundamental da Contagem</h3><p>Método prático do "E" multiplicativo e questões resolvidas de 2026.</p><a class="btn z sm" style="margin-top:12px" href="https://drive.google.com/file/d/1UPirDcXryX-7CYtCLCoxB0s363Q6f1mp/preview" target="_blank" rel="noopener">Abrir PDF</a></div>
+        <div class="card"><div class="ico">🧠</div><h3>Verdades e Mentiras</h3><p>Teoria completa do método das suposições e questões resolvidas.</p><a class="btn z sm" style="margin-top:12px" href="https://docs.google.com/document/d/1KLQqH-F04Bu-bEl5SEGroBt6aWVESwqIM_Arqk7Nyiw/preview" target="_blank" rel="noopener">Abrir e-book</a></div>
+        <div class="card"><div class="ico">📝</div><h3>Classificação do Sujeito</h3><p>Mini e-book de Língua Portuguesa (Sintaxe) com quadro-resumo.</p><a class="btn z sm" style="margin-top:12px" href="materiais/classificacao-do-sujeito.pdf" target="_blank" rel="noopener">Abrir PDF</a></div>
+        <div class="card"><div class="ico">📖</div><h3>Português – Aula 1</h3><p>57 exercícios resolvidos de Análise Sintática em PDF.</p><a class="btn z sm" style="margin-top:12px" href="materiais/portugues-aula1.pdf" target="_blank" rel="noopener">Abrir apostila</a></div>
+      </div>
+
+      <h3 style="margin:28px 0 10px;color:var(--muted)">Outras provas anteriores (Escolas Técnicas)</h3>
+      <div class="btns">
+        <a class="btn a sm" href="https://drive.google.com/file/d/19OGPCo2B3lNJAvI1JjSAFG6kZKIE-TNH/view?usp=drivesdk" target="_blank" rel="noopener">IFRJ 2026</a>
+        <a class="btn a sm" href="https://drive.google.com/file/d/1Zs6NdXUk7gQ9u3_Esr6MWPz9Qhw-rQ3l/view?usp=drivesdk" target="_blank" rel="noopener">IFRJ 2025</a>
+        <a class="btn a sm" href="https://drive.google.com/file/d/1JE2H-0yq4SGdcQ2abIHte7M2TV-BSoVH/view?usp=drivesdk" target="_blank" rel="noopener">IFRJ 2024</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 6: O PROFESSOR -->
+  <div id="tab-professor" class="tab-content">
+    <section>
+      <h2>Conheça o Professor</h2>
+      <div class="prof" style="margin-top:14px">
+        <img class="main" alt="Prof. Bruno Leal explicando matéria em sala de aula" src="foto-aula.jpg">
+        <div>
+          <div class="who"><img alt="Retrato do Prof. Bruno Leal" src="foto-retrato.jpg"><div><b>Prof. Bruno Leal</b><span>Professor de Matemática e Português</span></div></div>
+          <p>Há 29 anos em sala de aula ajudando alunos a saírem da trava na matemática e conquistarem vagas em concursos militares e escolas técnicas.</p>
+          <p>Didática simples, direta e sem decoreba, com foco no que realmente cai nas provas.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 7 (SECUNDÁRIA): OUTRAS TURMAS & PROJETOS -->
+  <div id="tab-outros" class="tab-content">
+    <section>
+      <h2>Outras Turmas Presenciais</h2>
+      <p class="lead">Além da turma Pré-Militar, também oferecemos preparação presencial no Educandário Santo Antônio para:</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📘</div><h3>9º ano · Escolas técnicas</h3><p>Preparação para Cefet, FAETEC e IFRJ.</p><div class="when">Seg, qua e qui · 16h às 18h</div><a class="btn z sm" href="https://wa.me/5521973803201?text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20turma%20do%209%C2%BA%20ano." target="_blank" rel="noopener">Consultar</a></div>
+        <div class="card"><div class="ico">🧒</div><h3>5º ano</h3><p>Colégio Militar, Colégio da Polícia Militar e Pedro II.</p><div class="when">Seg, qua e qui · 9h30 às 11h30</div><a class="btn z sm" href="https://wa.me/5521973803201?text=Ol%C3%A1!%20Quero%20saber%20sobre%20a%20turma%20do%205%C2%BA%20ano." target="_blank" rel="noopener">Consultar</a></div>
+        <div class="card"><div class="ico">✏️</div><h3>Reforço escolar</h3><p>Apoio nas matérias da escola, com acompanhamento de perto.</p><div class="when">Segunda a sexta · horários diversos</div><a class="btn z sm" href="https://wa.me/5521973803201?text=Ol%C3%A1!%20Quero%20saber%20sobre%20o%20refor%C3%A7o%20escolar." target="_blank" rel="noopener">Consultar</a></div>
+      </div>
+
+      <div class="tm-mini-box">
+        <h3>🌈 Projeto Infantil: A Turma da Matemágica</h3>
+        <p>Músicas de tabuada e aventuras matemáticas para crianças de 6 a 8 anos, com Sophia, Lia e Pipo.</p>
+        <a class="btn sm" href="https://www.youtube.com/@turmadamatemagica" target="_blank" rel="noopener noreferrer">▶ Conhecer canal no YouTube</a>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  © Leal Concursos · Vila São Luís, Duque de Caxias – RJ · Prof. Bruno Leal
+  <div style="margin-top:10px">
+    <img src="https://hits.sh/profbrunoleal.github.io/lealconcursos.svg?style=flat-square&label=acessos&color=1f4fd8&labelColor=0f2a6b" alt="Contador de acessos">
+  </div>
+</footer>
+
+<script>
+function openTab(evt, tabId) {
+  var contents = document.getElementsByClassName("tab-content");
+  for (var i = 0; i < contents.length; i++) contents[i].classList.remove("active");
+  var buttons = document.getElementsByClassName("tab-btn");
+  for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
+  document.getElementById(tabId).classList.add("active");
+  if (evt && evt.currentTarget) evt.currentTarget.classList.add("active");
+}
+
+function switchToTab(tabId) {
+  var contents = document.getElementsByClassName("tab-content");
+  for (var i = 0; i < contents.length; i++) contents[i].classList.remove("active");
+  var buttons = document.getElementsByClassName("tab-btn");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+    if (buttons[i].getAttribute("data-tab") === tabId) buttons[i].classList.add("active");
+  }
+  document.getElementById(tabId).classList.add("active");
+  document.getElementById("barra-abas").scrollIntoView({ behavior: "smooth" });
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+  var h = window.location.hash;
+  if (h === "#curso-online" || h === "#curso") switchToTab("tab-curso-online");
+  else if (h === "#provas" || h === "#materiais") switchToTab("tab-materiais");
+  else if (["#diario", "#bizu", "#professor"].includes(h)) switchToTab("tab-" + h.slice(1));
+  else if (h === "#outros" || h === "#matemagica" || h === "#turmas") switchToTab("tab-outros");
+});
+</script>
+
+</body>
+</html>
