@@ -43,6 +43,14 @@ h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.12;margin:0 0 14px;max-widt
 .tab-btn.bf-tab.active{background:var(--bf);color:#fff;border-color:var(--bf)}
 .tab-btn.sec-tab{opacity:.82;font-weight:500}
 
+.studio-link{text-decoration:none;background:#0b1f4f;color:#ffdb85;border-color:#c99a35}
+.studio-link:hover,.studio-link:focus-visible{background:#163f9e;color:#fff}
+.studio-promo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;margin:20px 0;background:linear-gradient(135deg,#071330,#143175);border:1px solid #c99a35;border-radius:16px;color:white}
+.studio-promo h3{margin:0 0 5px;font-size:1.16rem;color:#ffdb85}
+.studio-promo p{margin:0;font-size:.94rem;color:#e2e9f8}
+.studio-promo a{background:#ffdb85;color:#0b1f4f;flex-shrink:0}
+.studio-promo a:hover{background:#ffc95a}
+@media(max-width:600px){.studio-promo{align-items:stretch;flex-direction:column}}
 /* CONTROLE DE EXIBIÇÃO DAS SEÇÕES */
 .tab-content{display:none}
 .tab-content.active{display:block}
@@ -160,6 +168,7 @@ details[open] summary::after{content:"－"}
     <button class="tab-btn bf-tab" data-tab="tab-curso-online" onclick="openTab(event, 'tab-curso-online')">🔥 Curso Online (R$ 100)</button>
     <button class="tab-btn" data-tab="tab-diario" onclick="openTab(event, 'tab-diario')">📌 Diário de Classe</button>
     <button class="tab-btn" data-tab="tab-bizu" onclick="openTab(event, 'tab-bizu')">💡 Bizus</button>
+    <a class="tab-btn studio-link" href="matematica-em-movimento.html">Matemática em Movimento</a>
     <button class="tab-btn" data-tab="tab-materiais" onclick="openTab(event, 'tab-materiais')">📄 Materiais</button>
     <button class="tab-btn" data-tab="tab-professor" onclick="openTab(event, 'tab-professor')">🎓 O Professor</button>
     <button class="tab-btn sec-tab" data-tab="tab-outros" onclick="openTab(event, 'tab-outros')">➕ Outras Turmas</button>
@@ -184,6 +193,14 @@ details[open] summary::after{content:"－"}
           <a class="btn a" href="login.html">Fazer Simulado Online</a>
         </div>
       </div>
+
+      <aside class="studio-promo" aria-labelledby="studio-promo-title">
+        <div>
+          <h3 id="studio-promo-title">Novo: Matemática em Movimento</h3>
+          <p>Explore a geometria interativa, a questão do dia e os experimentos do Leal Math Studio.</p>
+        </div>
+        <a class="btn" href="matematica-em-movimento.html">Estudar gratuitamente</a>
+      </aside>
 
       <!-- ROTA DA APROVAÇÃO POR CONCURSO -->
       <div class="mil-callout">
