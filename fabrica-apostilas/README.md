@@ -1,4 +1,4 @@
-# LEAL Fábrica de Apostilas — v0.6
+# LEAL Fábrica de Apostilas — v0.7
 
 Aplicativo editorial local, sem instalação, internet, credenciais ou envio de dados. Abra index.html. As versões anteriores são preservadas em branches próprias.
 
@@ -34,3 +34,9 @@ Teste efetivo: CSV integral + pacote FME_Vol_2_Logaritmos_194_Registros.zip. 194
 - "Salvar projeto completo" gera um ZIP privado com todos os registros importados, apoios, recortes, figuras manuais, recuperações, seleção em ordem, filtros e configuração editorial. Para reabrir, basta escolher o ZIP em "Reabrir projeto completo"; não precisa importar os CSVs novamente. Até 250 MB de dados por projeto. Para projetos grandes, aguarde o navegador; guarde o ZIP no Drive privado, nunca em repositório público.
 - "Salvar somente seleção" gera JSON leve contendo IDs e assinatura do registro. Com o mesmo acervo e recortes abertos, reimporte-o para restaurar a ordem. Registros diferentes ou indisponíveis são ignorados e contabilizados. Não altera Banco Central, Supabase ou bots.
 - Testes Node com simulador DOM: 20.165 registros reais e 906 recortes (809 FME, 41 MU, 56 MUV), projeto de 77.017.122 bytes salvo e restaurado; ordenação, filtros, modelo e seleção preservados; ZIP corrompido recusado; DOCX gerado. Testes de versões anteriores passaram. Script de teste Chromium incluído, mas o binário Chromium não está instalado no computador de testes. Validação visual no Edge do professor ainda necessária.
+
+## Novo na v0.7: matriz de simulado e versões editoriais
+- Escolha os filtros e quantidade de um bloco e clique "Adicionar bloco dos filtros". Repita para cada área, assunto, dificuldade ou concurso. O bloco preserva as regras de gabarito, apoio, recortes e revisão. "Montar pela matriz" sorteia em ordem de bloco, sem repetir ID, e mostra o número selecionado e os déficits por bloco; não substitui silenciosamente uma disciplina por outra. Salva a matriz dentro do projeto.
+- A escolha de disciplina reúne os rótulos equivalentes Português/Língua Portuguesa e Inglês/Língua Inglesa, mantendo os registros originais e as demais disciplinas intactos.
+- Produza Word do aluno sem as seções de respostas e Word do professor com gabarito e resoluções em um clique. O relatório editorial CSV registra IDs, fonte, gabarito, apoios e alertas para conferência. Marque/desmarque as opções conforme necessário para a exportação normal. As imagens longas ganham mais área vertical: confira tamanho e quebras na prévia.
+- Validação: projeto v0.6 restaurado com 20.165 registros, 787 apoios e 1.100 recortes; dois ZIPs complementares elevaram a 1.331. Matriz 15 Matemática / 10 Português / 5 Física + 2 de filtro inexistente: 30 IDs distintos e déficit explícito. Exportou DOCX do aluno sem respostas, professor com respostas, CSV com 30 linhas e restaurou a seleção/matriz. O teste técnico não substitui a validação do Edge nem a revisão dos alertas de dependência.
