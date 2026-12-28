@@ -1,4 +1,4 @@
-# LEAL Fábrica de Apostilas — v0.4
+# LEAL Fábrica de Apostilas — v0.5
 
 Aplicativo editorial local, sem instalação, internet, credenciais ou envio de dados. Abra index.html. As versões anteriores são preservadas em branches próprias.
 
@@ -19,3 +19,11 @@ Após importar, vá ao painel 4. Ele mostra os registros que o motor anterior ex
 ## Evidência e limites
 Teste técnico no CSV integral da aba Questões (20.165 registros, em 28/12/2026): 11.292 válidos pelo critério inicial, 1 duplicidade de conteúdo/ID, 8.872 na fila. Na fila: 3.692 enunciados curtos ou vinculados a recorte, 1.768 alternativas ausentes, 462 julgamentos, 2.950 abertas/discursivas. Todos os 8.872 têm URL recuperável pelo aplicativo; isso não verifica permissões nem conteúdo da página. Nenhuma dessas questões foi alterada no Banco Central.
 Os três testes anteriores e test-v04.cjs passaram, incluindo reabertura de Word com questão aberta e resposta textual. A interface v0.4 será conferida no notebook. Não há alteração em site, Supabase, bots nem banco original. CSV não conserva destaques; confira as fontes.
+
+## Novo na v0.5: recortes integrais sem transcrição
+1. Importe o CSV de Questões.
+2. Em “Importar pacote de recortes (.zip)”, selecione diretamente o ZIP LEAL original (não precisa descompactar). O aplicativo lê manifesto.json, associa o ID LEAL exato às imagens listadas em recortes e preserva a ordem das partes. O arquivo é processado localmente; nenhum conteúdo sai do aparelho. Aceita até 100 MB por ZIP, PNG/JPEG, sem criptografia, máximo de 5 MB por recorte. Não consulta automaticamente o Drive. 
+3. No painel Recuperação do acervo, marque “Somente recortes disponíveis” para ver as imagens originais. O botão de recorte vinculado e o botão do caderno completo são separados quando há URLs diferentes. A questão continua no painel de recuperação; imagem não equivale a enunciado editável.
+4. Para montar um caderno com as questões em imagem, marque “Mostrar questões disponíveis em recorte integral na seleção”. Se não houver gabarito cadastrado, desmarque “Exigir gabarito preenchido”. Filtre por concurso, tema ou ID. Revise o recorte integral, selecione e exporte como nos demais modelos. A Fábrica conserva a imagem (inclusive fórmulas, alternativas e diagramas) sem inventar conteúdo, com numeração editorial/credito separado. O gabarito fica pendente quando não é verificável. 
+5. Imagens são mantidas na sessão: ao trocar de CSV/fechar, reimporte o ZIP. Se confirmar e salvar uma recuperação textual, ela tem prioridade sobre o recorte integral. Nenhuma alteração de dados ou publicação.
+Teste efetivo: CSV integral + pacote FME_Vol_2_Logaritmos_194_Registros.zip. 194 IDs associados a 205 recortes; nenhum ignorado; reimportação não duplica. Q136 e Q259 (duas partes) exportadas e conferidas por igualdade byte a byte com imagens originais em Word. test-v05.cjs recebe os caminhos do CSV e do ZIP autorizados, não distribuídos com código. Teste simulado do navegador; falta conferir no Edge.
