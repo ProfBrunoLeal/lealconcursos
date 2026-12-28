@@ -51,6 +51,7 @@ h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.12;margin:0 0 14px;max-widt
 .studio-promo a{background:#ffdb85;color:#0b1f4f;flex-shrink:0}
 .studio-promo a:hover{background:#ffc95a}
 @media(max-width:600px){.studio-promo{align-items:stretch;flex-direction:column}}
+
 /* CONTROLE DE EXIBIÇÃO DAS SEÇÕES */
 .tab-content{display:none}
 .tab-content.active{display:block}
@@ -98,6 +99,25 @@ footer{padding:26px 0;color:var(--muted);font-size:.85rem;text-align:center;bord
 .diario-date{font-size:.85rem;color:var(--muted);font-weight:600}
 .diario-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .bizu-box{margin-top:12px;padding:12px 14px;background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;color:var(--text);font-size:.95rem}
+
+/* ESTILOS DA SÉRIE 2.0 (MATEMÁTICA & PORTUGUÊS) */
+.aulas-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filter-btn{background:var(--card);border:1px solid var(--line);color:var(--text);padding:7px 14px;border-radius:999px;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.aulas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.aula-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.aula-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.aula-meta .tag{margin-bottom:0}
+.aula-meta .dur{font-size:.78rem;color:var(--muted);font-weight:600}
+.aula-card h3{margin:0;font-size:1rem;line-height:1.3}
+.aula-card p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.4}
+.yt-lite{position:relative;width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0e1525;border:1px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px}
+.yt-lite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.yt-lite .yt-play{position:relative;z-index:2;width:58px;height:58px;border-radius:50%;background:rgba(22,63,158,.92);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;padding-left:4px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.yt-lite.pending{cursor:default;background:linear-gradient(160deg,#0e1525,#172544)}
+.yt-lite.pending .yt-pending-txt{position:relative;z-index:2;font-size:.86rem;color:#cbd5e1}
+.yt-lite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.aula-card .btn{margin-top:auto}
 
 /* ESTILOS DA PÁGINA DO CURSO ONLINE */
 .bf-hero-box{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px;padding:28px 24px;margin-bottom:24px;box-shadow:0 12px 28px rgba(15,42,107,.18)}
@@ -166,6 +186,7 @@ details[open] summary::after{content:"－"}
   <div class="nav-tabs">
     <button class="tab-btn active" data-tab="tab-militar" onclick="openTab(event, 'tab-militar')">🎖️ Pré-Militar & Editais</button>
     <button class="tab-btn bf-tab" data-tab="tab-curso-online" onclick="openTab(event, 'tab-curso-online')">🔥 Curso Online (R$ 100)</button>
+    <button class="tab-btn" data-tab="tab-aulas" onclick="openTab(event, 'tab-aulas')">🎬 Aulas 2.0</button>
     <button class="tab-btn" data-tab="tab-diario" onclick="openTab(event, 'tab-diario')">📌 Diário de Classe</button>
     <button class="tab-btn" data-tab="tab-bizu" onclick="openTab(event, 'tab-bizu')">💡 Bizus</button>
     <a class="tab-btn studio-link" href="matematica-em-movimento.html">Matemática em Movimento</a>
@@ -196,10 +217,13 @@ details[open] summary::after{content:"－"}
 
       <aside class="studio-promo" aria-labelledby="studio-promo-title">
         <div>
-          <h3 id="studio-promo-title">Novo: Matemática em Movimento</h3>
-          <p>Explore a geometria interativa, a questão do dia e os experimentos do Leal Math Studio.</p>
+          <h3 id="studio-promo-title">Novo: Matemática em Movimento + Aulas 2.0</h3>
+          <p>Explore a geometria interativa no Leal Math Studio e assista às novas videoaulas rápidas de Matemática e Português.</p>
         </div>
-        <a class="btn" href="matematica-em-movimento.html">Estudar gratuitamente</a>
+        <div class="btns">
+          <a class="btn" href="matematica-em-movimento.html">Math Studio</a>
+          <button class="btn s" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)" onclick="switchToTab('tab-aulas')">Ver Aulas 2.0</button>
+        </div>
       </aside>
 
       <!-- ROTA DA APROVAÇÃO POR CONCURSO -->
@@ -332,6 +356,27 @@ details[open] summary::after{content:"－"}
         <div class="btns" style="justify-content:center">
           <a class="btn z" href="https://wa.me/5521973803201?text=Ol%C3%A1%2C%20Prof.%20Bruno!%20Quero%20pagar%20os%20R%24%20100%20no%20Pix%20e%20liberar%20meu%20acesso%20ao%20Curso%20de%20Matem%C3%A1tica%20B%C3%A1sica." target="_blank" rel="noopener">⚡ Pagar R$ 100 no Pix (WhatsApp)</a>
         </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- NOVA ABA: AULAS 2.0 (MATEMÁTICA & PORTUGUÊS EM VÍDEO VERTICAL) -->
+  <div id="tab-aulas" class="tab-content">
+    <section>
+      <h2>🎬 Aulas 2.0 · Matemática & Português</h2>
+      <p class="lead">Videoaulas verticais, visuais e diretas ao ponto — perfeitas para revisar pelo celular antes da prova. Os vídeos só carregam quando você clica em assistir.</p>
+
+      <div class="aulas-filter" role="tablist" aria-label="Filtrar aulas por disciplina">
+        <button class="filter-btn active" onclick="filterAulas('todas', this)">Todas</button>
+        <button class="filter-btn" onclick="filterAulas('matematica', this)">📐 Matemática 2.0</button>
+        <button class="filter-btn" onclick="filterAulas('portugues', this)">✍️ Português 2.0</button>
+      </div>
+
+      <div id="aulas-grid" class="aulas-grid"></div>
+
+      <div class="bf-warn" style="margin-top:26px">
+        <strong>Quer mais questões e acompanhamento direto?</strong><br>
+        Conheça o <a href="#curso-online" onclick="switchToTab('tab-curso-online');return false;" style="color:var(--accent);font-weight:700">Curso Online de Matemática Básica (R$ 100)</a> ou chame no <a href="https://wa.me/5521973803201?text=Ol%C3%A1%2C%20Prof.%20Bruno!%20Vi%20as%20Aulas%202.0%20no%20site%20e%20quero%20saber%20sobre%20as%20turmas." target="_blank" rel="noopener" style="color:var(--zap);font-weight:700">WhatsApp</a> para saber sobre as turmas presenciais.
       </div>
     </section>
   </div>
@@ -552,6 +597,115 @@ details[open] summary::after{content:"－"}
 </footer>
 
 <script>
+// === CATÁLOGO DAS AULAS 2.0 ===
+// Basta colar o ID do vídeo do YouTube (ex.: em youtu.be/ABC123xyz, o ID é "ABC123xyz")
+const AULAS_2_0 = [
+  {
+    materia: "matematica",
+    tag: "Matemática 2.0 · Aula 02",
+    titulo: "Porcentagem — Parte 1",
+    desc: "Conceito base e primeiros exercícios resolvidos passo a passo.",
+    duracao: "Completa",
+    youtubeId: "COLE_ID_PORCENTAGEM_1"
+  },
+  {
+    materia: "matematica",
+    tag: "Matemática 2.0 · Aula 03",
+    titulo: "Porcentagem — Parte 2",
+    desc: "Questões de concurso (Furnas, EAM, PMERJ, Infraero e TRT).",
+    duracao: "Completa",
+    youtubeId: "COLE_ID_PORCENTAGEM_2"
+  },
+  {
+    materia: "matematica",
+    tag: "Matemática 2.0 · Aula 04",
+    titulo: "Porcentagem — Parte 3",
+    desc: "Atalhos de prova com ANP, ESA, Petrobras e Fuvest.",
+    duracao: "3:54",
+    youtubeId: "COLE_ID_PORCENTAGEM_3"
+  },
+  {
+    materia: "matematica",
+    tag: "Matemática 2.0 · Aula 05",
+    titulo: "Porcentagem — Parte 4",
+    desc: "Aumentos e descontos sucessivos + potências (EN, Petrobras, CN e ESA).",
+    duracao: "3:32",
+    youtubeId: "COLE_ID_PORCENTAGEM_4"
+  },
+  {
+    materia: "matematica",
+    tag: "Matemática 2.0 · Aula 06",
+    titulo: "Porcentagem — Parte 5",
+    desc: "Custo, lucro e descontos (Colégio Naval, TRT, ESA 2011 e ESA 2012).",
+    duracao: "4:13",
+    youtubeId: "COLE_ID_PORCENTAGEM_5"
+  },
+  {
+    materia: "portugues",
+    tag: "Português 2.0 · Aula 01",
+    titulo: "Acentuação Gráfica (6º ano)",
+    desc: "Sílaba tônica, proparoxítonas, oxítonas, paroxítonas, monossílabos e hiatos.",
+    duracao: "5:19",
+    youtubeId: "COLE_ID_ACENTUACAO_AULA_01"
+  },
+  {
+    materia: "portugues",
+    tag: "Português 2.0 · Aula 02",
+    titulo: "Tonicidade — Colégio Militar",
+    desc: "4 questões reais comentadas (CMR 2027, CMCG 2027, CMR 2026 e CMSP 2026).",
+    duracao: "4:31",
+    youtubeId: "COLE_ID_TONICIDADE_CM"
+  }
+];
+
+function isValidYtId(id) {
+  return Boolean(id && !id.startsWith("COLE_ID_") && /^[a-zA-Z0-9_-]{8,15}$/.test(id));
+}
+
+function loadYtEmbed(el, id, title) {
+  if (!isValidYtId(id)) return;
+  el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="${title.replace(/"/g, '&quot;')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  el.onclick = null;
+}
+
+function renderAulas(filtro) {
+  const grid = document.getElementById("aulas-grid");
+  if (!grid) return;
+  const lista = filtro === "todas" ? AULAS_2_0 : AULAS_2_0.filter(a => a.materia === filtro);
+  grid.innerHTML = lista.map(a => {
+    const ok = isValidYtId(a.youtubeId);
+    const thumb = ok
+      ? `<div class="yt-lite" onclick="loadYtEmbed(this,'${a.youtubeId}','${a.titulo.replace(/'/g, "\\'")}')">
+           <img src="https://i.ytimg.com/vi/${a.youtubeId}/hqdefault.jpg" alt="${a.titulo}" loading="lazy">
+           <span class="yt-play" aria-label="Assistir">▶</span>
+         </div>`
+      : `<div class="yt-lite pending">
+           <div class="yt-pending-txt"><strong>🎬 Em breve no YouTube</strong><br>Adicione o ID do vídeo em <code>AULAS_2_0</code></div>
+         </div>`;
+    const btn = ok
+      ? `<a class="btn a sm" href="https://youtu.be/${a.youtubeId}" target="_blank" rel="noopener">Assistir no YouTube</a>`
+      : `<span class="btn sm" style="background:var(--bg);color:var(--muted);border:1px solid var(--line);cursor:default">Aguardando link</span>`;
+    return `
+      <article class="aula-card">
+        <div class="aula-meta">
+          <span class="tag">${a.tag}</span>
+          <span class="dur">${a.duracao}</span>
+        </div>
+        <h3>${a.titulo}</h3>
+        <p>${a.desc}</p>
+        ${thumb}
+        ${btn}
+      </article>
+    `;
+  }).join("");
+}
+
+function filterAulas(filtro, btn) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderAulas(filtro);
+}
+
 function openTab(evt, tabId) {
   var contents = document.getElementsByClassName("tab-content");
   for (var i = 0; i < contents.length; i++) contents[i].classList.remove("active");
@@ -574,8 +728,10 @@ function switchToTab(tabId) {
 }
 
 window.addEventListener("DOMContentLoaded", function() {
+  renderAulas("todas");
   var h = window.location.hash;
   if (h === "#curso-online" || h === "#curso") switchToTab("tab-curso-online");
+  else if (h === "#aulas" || h === "#aulas-2-0" || h === "#videos") switchToTab("tab-aulas");
   else if (h === "#provas" || h === "#materiais") switchToTab("tab-materiais");
   else if (["#diario", "#bizu", "#professor"].includes(h)) switchToTab("tab-" + h.slice(1));
   else if (h === "#outros" || h === "#matemagica" || h === "#turmas") switchToTab("tab-outros");
