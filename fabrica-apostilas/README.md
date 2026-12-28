@@ -1,4 +1,4 @@
-# LEAL Fábrica de Apostilas — v0.7
+# LEAL Fábrica de Apostilas — v1.0 RC
 
 Aplicativo editorial local, sem instalação, internet, credenciais ou envio de dados. Abra index.html. As versões anteriores são preservadas em branches próprias.
 
@@ -40,3 +40,28 @@ Teste efetivo: CSV integral + pacote FME_Vol_2_Logaritmos_194_Registros.zip. 194
 - A escolha de disciplina reúne os rótulos equivalentes Português/Língua Portuguesa e Inglês/Língua Inglesa, mantendo os registros originais e as demais disciplinas intactos.
 - Produza Word do aluno sem as seções de respostas e Word do professor com gabarito e resoluções em um clique. O relatório editorial CSV registra IDs, fonte, gabarito, apoios e alertas para conferência. Marque/desmarque as opções conforme necessário para a exportação normal. As imagens longas ganham mais área vertical: confira tamanho e quebras na prévia.
 - Validação: projeto v0.6 restaurado com 20.165 registros, 787 apoios e 1.100 recortes; dois ZIPs complementares elevaram a 1.331. Matriz 15 Matemática / 10 Português / 5 Física + 2 de filtro inexistente: 30 IDs distintos e déficit explícito. Exportou DOCX do aluno sem respostas, professor com respostas, CSV com 30 linhas e restaurou a seleção/matriz. O teste técnico não substitui a validação do Edge nem a revisão dos alertas de dependência.
+
+## v1.0 RC — Estúdio editorial LEAL (versão candidata local)
+
+### Primeiro uso
+1. Extraia o ZIP da aplicação e abra index.html no Edge/Chrome atualizado. O programa não precisa de instalação.
+2. Baixe separadamente LEAL_Projeto_Base_Completo_20165_1331_Recortes.zip, arquivo privado de cerca de 105 MB. **Não extraia esse segundo ZIP.** Selecione-o em "Reabrir projeto completo". Aguarde a mensagem de restauração.
+3. Você terá 20.165 registros, 787 apoios e 1.331 conjuntos de recortes, sem reimportar os CSVs: FME 1.003 e Fundamentos da Física 328. Os registros sem enunciado editável seguem em imagem. Não são novos cadastros; são vínculos documentais. Nos 1.331 registros, o campo Gabarito original não estava preenchido; as referências de respostas editoriais são preservadas e não se inventam chaves.
+4. Quem já possui projeto próprio v0.6/v0.7 pode reabri-lo normalmente. Use os ZIPs de recortes adicionais se ainda não os importou, para não perder suas escolhas. Salve uma cópia nova do projeto.
+
+### Revisão e atualização
+- Minha seleção mostra alertas, quantidade com apoio ausente e conferências feitas pelo professor. Abra a fonte e confira enunciado, alternativas, imagens e apoio antes de clicar "Marcar conferida". A marca é local, invalida se o conteúdo ou mídia vinculada mudar e não certifica o gabarito.
+- O Word/PDF do aluno remove gabaritos e resoluções. Se houver pendências, a exportação pede confirmação e inclui "RASCUNHO" no título; mantém alertas de texto editável. Quando não houver pendências, suprime somente alertas locais já conferidos. A versão do professor mantém respostas disponíveis; pendências continuam explícitas.
+- "Atualizar acervo" lê um CSV/JSON novo sem tocar o original. Preserva recortes, figuras e seleção apenas quando ID único e assinatura do registro coincidem; mudanças divergentes são contabilizadas. Mantém os apoios antigos para não quebrar associações; se houver atualização nessa aba, reimporte-a. Recupere os recortes removidos a partir dos pacotes originais após conferir as fontes. Salve antes o projeto anterior.
+- Avisa se houver alterações na sessão ao fechar, e oferece relatório CSV separado para auditoria. Guarde os projetos no Drive privado. Não suba o banco, os recortes ou os projetos ao GitHub.
+
+### Homologação
+Teste automatizado local (Node, DOM simulado): restaurou projeto v0.6 e os dois pacotes complementares, 20.165 registros, 787 apoios e 1.331 conjuntos de recortes; seleção ordenada contendo FME Q136, recorte multipartes MU-T046, questão textual de chave definitiva e Português com apoio. Conferência local simulada salva/restaurada; atualizar CSV idêntico preservou os 1.331 recortes e as quatro escolhas; simular mudança em um ID removeu somente seu recorte e uma escolha. A base entregue **não contém conferências inventadas nem seleção de teste**. DOCX reaberto por python-docx/XML: três imagens, dimensões 16 × 23 cm; versão aluno sem seção de respostas, professor com respostas. Testes de matriz e versões anteriores também passaram. 
+A validação visual real no Edge/Word e do PDF impresso ainda depende do notebook (ambiente de testes não dispõe de Chromium executável; navegador gerenciado não abre arquivos locais). Por isso "RC", não versão 1.0 homologada. Integração ao Drive/Supabase nesta edição é por arquivo exportado/importado, **não** sincronização direta ou edição de banco.
+
+### Roteiro de aceitação (5 minutos)
+1. Abra a base completa e confirme 20.165 registros / 1.331 recortes e os 787 apoios.
+2. Teste busca FME-V02-10ED-LOG-Q136 (desmarque "Exigir gabarito preenchido"), veja a questão exibida e marque-a. Depois busque FF-V01-09ED-MU-T046, selecione também, e confira a ordem e as duas partes da questão.
+3. Gere uma matriz de duas disciplinas ou acrescente uma questão textual; exporte Word do aluno e do professor. Abra ambos: confira imagens, ordenação, legibilidade, quebra e margens, e gabarito somente na versão do professor.
+4. Salve um projeto com título personalizado, feche e reabra; confirme seleção, imagens, apoios, revisão e modelo. Salve um PDF em A4 e confira no leitor.
+5. Se algum teste falhar, mantenha o ZIP original intacto e informe o passo. Caso todos passem, a versão local poderá ser homologada como 1.0.
