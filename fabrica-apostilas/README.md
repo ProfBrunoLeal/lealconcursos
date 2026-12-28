@@ -65,3 +65,19 @@ A validação visual real no Edge/Word e do PDF impresso ainda depende do notebo
 3. Gere uma matriz de duas disciplinas ou acrescente uma questão textual; exporte Word do aluno e do professor. Abra ambos: confira imagens, ordenação, legibilidade, quebra e margens, e gabarito somente na versão do professor.
 4. Salve um projeto com título personalizado, feche e reabra; confirme seleção, imagens, apoios, revisão e modelo. Salve um PDF em A4 e confira no leitor.
 5. Se algum teste falhar, mantenha o ZIP original intacto e informe o passo. Caso todos passem, a versão local poderá ser homologada como 1.0.
+
+## v1.1 — Fórmulas (teste local)
+
+Abra o projeto da v1.0 RC nesta versão; não é necessário baixar o acervo outra vez.
+Em uma questão textual, clique **Editar fórmulas** (no catálogo ou na seleção). Os botões de modelo inserem exemplos no campo focado. Substitua somente a notação, confira a fonte e a prévia ao vivo, confirme e salve a edição local. O gabarito, ID e banco original não são modificados. A edição invalida a conferência anterior; salve o projeto para mantê-la.
+
+Use delimitadores explícitos `\(...\)` (na linha) ou `\[...\]` (destacada):
+- Fração: `\(\frac{2}{3}\)`;
+- Raiz: `\(\sqrt{5}\)`; raiz de índice n: `\(\sqrt[3]{8}\)`;
+- Potência: `\(x^{2}\)`; índice: `\(a_{1}\)`;
+- Expressões compostas: `\(\frac{\sqrt{x^{2}+1}}{3}\)`;
+- Símbolos usuais: `\times`, `\cdot`, `\pm`, `\leq`, `\geq`, `\pi`, `\theta`, `\sin`, `\cos`.
+
+A prévia e o PDF do Edge usam MathML nativo; Word recebe equações OMML editáveis, não imagens. A aplicação funciona offline e não envia enunciados a serviços externos. É um subconjunto de LaTeX, não um compilador completo; comandos ausentes (como matrizes) ficam explícitos e exigem revisão. Não usamos cifrões como delimitadores para não confundir valores em reais. Não convertemos automaticamente texto OCR, frações com barras ou radicais antigos: sem a fonte, agrupamentos podem ser ambíguos. Questões em recorte integral mantêm a imagem e podem ser recuperadas pelo fluxo anterior.
+
+**Homologação:** abra o projeto anterior, filtre uma questão, clique Editar fórmulas e teste os exemplos acima numa cópia; confira o Word do aluno e a prévia de impressão. Salve e reabra o ZIP. Testes automatizados conferiram XML MathML/OMML e preservação local; a confirmação visual no Edge/Word ainda depende do notebook.
