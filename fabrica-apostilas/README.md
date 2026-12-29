@@ -107,3 +107,13 @@ Teste real do CSV anterior: 50 registros com tema Radiciação; 47 textuais disp
 
 ### v1.3.1 — Recortes com gabarito oficial (29/12)
 O filtro de gabarito reconhece a letra oficial cadastrada para recortes integrais mesmo quando as alternativas só existem como imagem. A conferência editorial continua obrigatória; apoios ausentes mantêm a pendência também em questões com recorte. Questões anuladas não passam pelo filtro de gabarito válido.
+
+## v1.4 — Acervo visual integrado (29/12/2026)
+
+- Importe os ZIPs LEAL pelo campo **Importar pacote de questões e apoios**. O app confere IDs únicos, valida PNG/JPEG e liga automaticamente recortes integrais às questões e aos textos de apoio. Também aceita manifestos antigos com a lista `questions` e nomes de arquivos derivados do ID.
+- Os pacotes incluem fichas de apoio relevantes (CSV) e podem ser importados em qualquer ordem. Fichas e imagens existentes não são sobrescritas silenciosamente. O mesmo pacote pode ser importado novamente sem duplicação.
+- A questão textual continua pesquisável; quando houver recorte, abra “Ver recorte integral da questão”. A opção **Usar recorte integral nas exportações quando disponível** evita reproduzir a questão em texto e imagem duas vezes. Edições de fórmulas e recuperações locais explícitas são preservadas.
+- Os apoios visuais, inclusive de várias partes, aparecem no catálogo, na prévia e no Word, uma vez por ID de apoio. Se faltar apoio necessário, a conferência continua pendente.
+- Novos recortes de questões e apoios sobrevivem ao salvamento/reabertura do projeto. Projetos antigos sem apoios visuais continuam aceitos. Gabaritos ausentes/anulados não são convertidos em gabaritos válidos, e os recortes requerem revisão pedagógica antes de distribuir.
+- Para não sobrecarregar um notebook de 4 GB, **importe somente os pacotes do concurso que vai utilizar**. Se acumular muitos recortes, mantenha o projeto-base e os ZIPs em separado; o limite do projeto é 250 MB. Não importa nada automaticamente do Drive sem arquivos escolhidos pelo professor.
+- Validação automatizada em corpus de 20.538 IDs: importação por ID, ausência de duplicação, prévia e Word com recortes e apoios, preservação de texto/seleção original, restauração do projeto e compatibilidade com pacote legado. Ainda falta homologação visual no Edge/Word do professor.
