@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync(__dirname+'/index.html','utf8').split('<script>')[1].split('</script>')[0];
+const els={};function el(id){return els[id]??=({value:id==="topicMode"?"group":"",checked:["safe","keyOnly","needsReview","keys","solutions","source","includeRelated"].includes(id),style:{},classList:{toggle(){}},replaceChildren(...opts){this.value="";this.options=opts},add(o){this.options.push(o)},addEventListener(name,fn){this["evt_"+name]=fn},scrollIntoView(){}});}
+const ctx={Blob,TextEncoder,TextDecoder,DecompressionStream,DataView,Uint8Array,URL,console,Math,Set,Map,JSON,String,Number,confirm:()=>true,Option:function(text,value){this.text=text;this.value=value},document:{getElementById:el},csv:fs.readFileSync(process.argv[2],"utf8")};vm.createContext(ctx);
+(async()=>{const r=await vm.runInContext(source+`
+(async()=>{setBank(parseCSV(csv),"actual");const raw0=JSON.stringify(rawBank);
+const ds={};for(const q of rawAdapted){const k=disciplineKey(q.disciplina);const v=ds[k]??=({n:0,labels:new Set(),groups:new Map()});v.n++;v.labels.add(q.tema);const g=topicGroup(q);v.groups.set(g,(v.groups.get(g)||0)+1);}
+by("disc").value="Matemática";refreshTopicOptions();const mathOptions=by("topic").options.map(o=>o.value);
+by("topic").value="Áreas";by("includeRelated").checked=false;
+const direct=rawAdapted.filter(q=>rawMatchesTopic(q,filterCriteria()));
+const tests=["Área de polígonos","Área com radicais","Áreas de figuras planas","Geometria plana – áreas"].map(tema=>topicGroup({disciplina:"Matemática",tema}));
+by("topicMode").value="detail";refreshTopicOptions();by("topic").value="Área com radicais";const exact=rawAdapted.filter(q=>rawMatchesTopic(q,filterCriteria()));
+by("topicMode").value="group";by("disc").value="Português";refreshTopicOptions();const portOptions=by("topic").options.map(o=>o.value);by("topic").value="Ortografia e acentuação";
+const port=rawAdapted.filter(q=>rawMatchesTopic(q,filterCriteria()));
+const q=bank.find(q=>disciplineKey(q.disciplina)==="Português");selected=new Set([q.id]);const before=selectionSnapshot(q),sel=selectionExport();const project=zip(projectEntries()),restored=await restoreProject(new Uint8Array(await project.arrayBuffer()));
+return {raw:rawTotal,unchanged:raw0===JSON.stringify(rawBank),direct:direct.length,exact:exact.length,tests,mathOptions,portOptions,port:port.length,restore:restored.list.restored,same:chosen()[0]&&selectionSnapshot(chosen()[0])===before,groupSaved:by("topicMode").value,topicSaved:by("topic").value,stats:Object.fromEntries(Object.entries(ds).map(([k,v])=>[k,{n:v.n,old:v.labels.size,groups:v.groups.size,other:v.groups.get("Outros assuntos")||0,groupsList:[...v.groups].sort((a,b)=>b[1]-a[1])}]))}})()`,ctx);assert.equal(r.raw,20538);assert(r.unchanged&&r.same&&r.restore===1);assert(r.tests.every(x=>x==="Áreas"));assert(r.direct>r.exact&&r.exact>0);assert(r.mathOptions.includes("Áreas")&&!r.mathOptions.includes("Área com radicais"));assert(r.portOptions.includes("Ortografia e acentuação")&&!r.portOptions.includes("Áreas"));assert(r.port>0);assert.equal(r.topicSaved,"Ortografia e acentuação");console.log(JSON.stringify(r,null,2));})().catch(e=>{console.error(e);process.exit(1)});
