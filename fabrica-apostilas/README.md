@@ -128,3 +128,21 @@ O filtro de gabarito reconhece a letra oficial cadastrada para recortes integrai
 - A v1.5 preserva fórmulas, recortes e apoios da v1.4, escolha e revisão, layouts, Word/PDF. Tudo local, sem serviço externo, sem API paga e sem modificação no site, Supabase, bots ou Banco Central.
 - Teste automatizado de 20.538 registros: 20 níveis originalmente informados, 6.397 estimativas, 14.121 sem evidência suficiente. Em um perfil de Matemática ESA de 242 registros distintos, alvo 30, foram selecionadas 25 com os critérios de disponibilidade escolhidos no teste; cinco lacunas foram explicitadas. Verificações de unicidade, casos com o mesmo texto e números diferentes, filtro por nível, restauração do nível manual, conteúdo original intacto, Word com fórmulas e recortes da v1.4 realizadas. Não substitui teste visual no Edge/Word e revisão pedagógica.
 - Para usar: extraia esta versão em nova pasta; abra index.html; reabra seu projeto existente. Rode `node test-pedagogy.cjs caminho-do-csv` para o teste de regressão (Node 20+); a execução normal não requer Node.
+
+## v1.6 — Estúdio editorial (prioridade 3)
+
+Três modelos com a mesma seleção, sem reimportar nem alterar o Banco Central:
+
+- **A4 escolar:** diagramação intermediária.
+- **Doses Homeopáticas (A4 digital):** 12 pt no Word, margens de 20 mm, mais espaço entre questões e alternativas e linhas extras nas respostas abertas.
+- **UICLAP:** miolo de 16 × 23 cm, margens espelhadas (25 mm internas e 18 mm externas), tipografia compacta e tons neutros. As imagens das questões permanecem como no original. O modo não gera a capa externa com lombada nem certifica o arquivo para publicação. Confira as especificações de impressão e as dimensões do PDF final.
+
+Personalize título, subtítulo, coleção, autor e edição. Marque a folha de rosto separada e selecione `LEAL_Logotipo_Oficial.jpg` no campo Logotipo da capa (o original está no pacote privado). O logotipo é opcional, permanece no projeto completo e não é publicado no repositório. Sem imagem, a folha usa a marca textual LEAL CONCURSOS. Para o miolo compacto, a folha de rosto pode ser desativada.
+
+- Organize os capítulos por disciplina ou por disciplina e assunto. O motor **respeita a ordem atual da seleção**; use Ordenar por disciplina e tema se quiser reunir assuntos dispersos.
+- Sumário automático com capítulos, intervalos de questões e links internos. No Word, marque também as referências de página, que usam campos PAGEREF; use Ctrl+A e F9 para atualizá-las depois de editar a diagramação.
+- Numeração de páginas via campo PAGE no Word, oculta na folha de rosto quando marcada. Na impressão pelo navegador, o suporte a caixas de margem depende da versão do navegador; para máxima previsibilidade, exporte o DOCX como PDF no Word. Desative cabeçalhos e rodapés automáticos do navegador.
+- Gabarito opcional em tabela com cabeçalho repetido e situação/fonte informada no banco; resolução opcional ao final, com intervalos explícitos quando várias resoluções seguidas não estão cadastradas. As respostas e resoluções não são incluídas na versão do aluno. Recortes documentais podem conter conteúdo editorial; revise antes de entregar.
+- Apresentação e link HTTPS opcional para uma aula ou playlist. O link só é acessado se clicado; não use um link privado em material que pretende divulgar livremente.
+- As opções editoriais são guardadas no projeto e na seleção. O logo é incluído apenas no projeto completo, não no JSON simples. Projetos das versões anteriores continuam importáveis; conserve uma cópia antiga antes de salvá-los na versão nova.
+- Testes automatizados: 20.538 registros reais; oito questões selecionadas, sumário/capítulos/ordem conservados, logo salvo e preservado ao atualizar o banco; Word com gabarito em tabela, aluno sem chave/resoluções, campos de página, dimensões 16 × 23, preservação das fórmulas e recortes. Os exemplos autorais foram renderizados em PDF via LibreOffice. Faça a homologação visual no Edge/Word do seu notebook.
