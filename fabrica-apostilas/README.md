@@ -92,3 +92,14 @@ Questões explicitamente discursivas, com enunciado transcrito, ID estável e se
 Para usar com uma sessão anterior: salve a sessão; abra o index.html da v1.2 e reabra seu ZIP. Se desejar incorporar as novas questões, use **Atualizar acervo** com o CSV oficial de 20.263 e importe o ZIP dos 98 recortes. A aplicação preserva recortes, seleções e correções cujo registro não mudou. Não substitua o projeto original. A base completa nova é opcional, para começar uma sessão limpa. As novas questões EsPCEx/ESA têm fontes e recortes; não estão homologadas individualmente para avaliação ou bot.
 
 Teste real do CSV anterior: 50 registros com tema Radiciação; 47 textuais disponíveis em exploração (40 abertas + 7 objetivas). A opção de incluir assuntos relacionados amplia o total, sem alterar os registros originais. Os filtros estritos iniciais retornavam zero. Todos os recursos da v1.1 de fórmulas seguem disponíveis.
+
+
+## v1.3 — Assuntos organizados (29/12/2026)
+
+- Por padrão, o menu Assunto usa categorias amplas e apenas os assuntos da disciplina escolhida. Por exemplo, Área de polígonos, Área com radicais e Áreas de figuras planas aparecem em Áreas.
+- Para voltar a um rótulo específico, selecione **Etiquetas originais (detalhadas)** em Organização dos assuntos. A pesquisa textual continua incluindo o tema, subtema e temas secundários informados no cadastro.
+- A taxonomia é uma camada editorial de exibição. Nenhum enunciado, gabarito, ID, figura, fonte, disciplina ou tema original é modificado. Grupos Outros assuntos e Não classificado preservam registros sem correspondência segura.
+- Relatórios editoriais incluem tanto assunto principal quanto tema original. Matrizes novas memorizam a organização dos assuntos; filtros de matrizes antigas sem essa opção mantêm o comportamento detalhado.
+- Em testes automatizados com os 20.538 registros do Banco Central, as etiquetas de Matemática foram reduzidas de 510 para 41 grupos; Português de 175 para 21; Física de 48 para 16; História de 84 para 14; Geografia de 115 para 16. Áreas reúne 276 registros no tema principal, antes dos filtros de disponibilidade, revisão e gabarito. Os dados brutos e a seleção persistida foram conferidos sem alterações.
+- Extraia o ZIP da aplicação em uma pasta nova, abra index.html e reabra seu projeto salvo anteriormente. Não é necessário baixar o acervo inteiro de novo. Use Atualizar acervo somente com o CSV mais recente quando desejar incorporar novos registros.
+- A verificação de Catálogo, seleção, estado de filtros e restauração do projeto foi feita pelo motor JavaScript e DOM simulado. Ainda falta conferir a versão no Edge/Word do professor.
