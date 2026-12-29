@@ -103,3 +103,7 @@ Teste real do CSV anterior: 50 registros com tema Radiciação; 47 textuais disp
 - Em testes automatizados com os 20.538 registros do Banco Central, as etiquetas de Matemática foram reduzidas de 510 para 41 grupos; Português de 175 para 21; Física de 48 para 16; História de 84 para 14; Geografia de 115 para 16. Áreas reúne 276 registros no tema principal, antes dos filtros de disponibilidade, revisão e gabarito. Os dados brutos e a seleção persistida foram conferidos sem alterações.
 - Extraia o ZIP da aplicação em uma pasta nova, abra index.html e reabra seu projeto salvo anteriormente. Não é necessário baixar o acervo inteiro de novo. Use Atualizar acervo somente com o CSV mais recente quando desejar incorporar novos registros.
 - A verificação de Catálogo, seleção, estado de filtros e restauração do projeto foi feita pelo motor JavaScript e DOM simulado. Ainda falta conferir a versão no Edge/Word do professor.
+
+
+### v1.3.1 — Recortes com gabarito oficial (29/12)
+O filtro de gabarito reconhece a letra oficial cadastrada para recortes integrais mesmo quando as alternativas só existem como imagem. A conferência editorial continua obrigatória; apoios ausentes mantêm a pendência também em questões com recorte. Questões anuladas não passam pelo filtro de gabarito válido.
